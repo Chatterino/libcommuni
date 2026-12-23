@@ -46,10 +46,10 @@ coverage {
     capture.commands = @mkdir -p ../../coverage
     capture.commands += && lcov --base-directory $$_PRO_FILE_PWD_ --directory \$(OBJECTS_DIR) --capture --ignore-errors inconsistent,inconsistent --output-file $$capture.file
     capture.filters = \"/usr/*\" \"moc_*.cpp\"
-    capture.commands += && lcov --remove $$capture.file $$capture.filters --output-file $$capture.file
+    capture.commands += && lcov --remove $$capture.file $$capture.filters --ignore-errors inconsistent,inconsistent --output-file $$capture.file
     QMAKE_EXTRA_TARGETS += capture
 
     genhtml.dir = ../../coverage/$${IRC_MODULE}
-    genhtml.commands = @genhtml --output-directory $$genhtml.dir $$capture.file
+    genhtml.commands = @genhtml --ignore-errors inconsistent,inconsistent --output-directory $$genhtml.dir $$capture.file
     QMAKE_EXTRA_TARGETS += genhtml
 }
