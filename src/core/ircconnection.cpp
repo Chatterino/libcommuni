@@ -1144,7 +1144,6 @@ void IrcConnection::setSocket(QAbstractSocket* socket)
 
     \code
     QSslSocket* socket = new QSslSocket(socket);
-    socket->setPeerVerifyMode(QSslSocket::QueryPeer);
     connection->setSocket(socket);
     \endcode
 
@@ -1185,7 +1184,6 @@ void IrcConnection::setSecure(bool secure)
     QSslSocket* sslSocket = qobject_cast<QSslSocket*>(socket());
     if (secure && !sslSocket) {
         sslSocket = new QSslSocket(this);
-        sslSocket->setPeerVerifyMode(QSslSocket::QueryPeer);
         setSocket(sslSocket);
         emit secureChanged(true);
     } else if (!secure && sslSocket) {
